@@ -10,5 +10,5 @@ clone() {  # repo dir commit
 }
 clone kluyg/calibre-kfx-input calibre-kfx-input 44db6b6ee8c0094a98c33770575a9070ddb90fda   # kfxlib (KFX books)
 clone kevinhendricks/KindleUnpack KindleUnpack bf0ca6ece4e73494625e7950be3e259b6260774c     # KF8/AZW3 books
-python3 -m pip install -q lxml pillow pypdf 2>/dev/null || python3 -m pip install -q --break-system-packages lxml pillow pypdf
+python3 -m pip install -q lxml pillow pypdf beautifulsoup4 2>/dev/null || python3 -m pip install -q --break-system-packages lxml pillow pypdf beautifulsoup4
 echo "OK"

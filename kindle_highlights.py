@@ -176,6 +176,12 @@ def from_db(db_path, by_id, by_stem, groups):
                 g["notes"].append((a, body, ms(p["created_time"])))
 
 
+def find_annotation_dbs(src):
+    """The database sits under system/ksdk/.annotations/, a hidden folder that glob('**') skips."""
+    return sorted(os.path.join(d, f) for d, _, files in os.walk(src)
+                  for f in files if re.fullmatch(r"ksdk_annotation_v\d+\.db", f))
+
+
 def from_sidecars(docs, by_stem, groups):
     for f in glob.glob(os.path.join(docs, "**", "*.sdr", "*"), recursive=True):
         if not f.endswith(SIDE_EXT):
@@ -255,7 +261,7 @@ def main():
     by_id, by_stem = index_books(docs)
 
     groups = {}
-    for db in glob.glob(os.path.join(args.src, "**", "ksdk_annotation_v*.db"), recursive=True):
+    for db in find_annotation_dbs(args.src):
         from_db(db, by_id, by_stem, groups)
     from_sidecars(docs, by_stem, groups)
 
